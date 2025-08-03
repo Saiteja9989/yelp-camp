@@ -1,0 +1,44 @@
+<% layout('layout/boilerPlate.ejs') %>
+
+    <div class="row">
+      <h1 class="text-center">Edit Campground</h1>
+      <div class="col-6 offset-3">
+          
+         <form action="/campgrounds/<%= campgrounds._id %>?_method=PUT" method="POST" novalidate class="validate-form">
+          <div class="mb-3">
+              <label for="title" class="form-label">Title </label> required
+              <input type="text" class="form-control" name="campground[title]" id="title" value="<%= campgrounds.title %>" required>
+          </div>
+          <div class="mb-3">
+              <label for="location" class="form-label">Location</label>
+              <input type="text" class="form-control" name="campground[location]" id="location" value="<%= campgrounds.location %>"  required>
+          </div>
+          <div class="mb-3">
+             <label for="price" class="form-label">Campground Price</label>
+             <div class="input-group">
+             <span class="input-group-text">$</span>
+                 <input type="text" class="form-control" id="price" name="campground[price]" aria-label="Amount (to the nearest dollar)" value="<%= campgrounds.price %>" required>
+                 <span class="input-group-text">.00</span>
+               </div>
+          </div>
+          <div class="mb-3">
+              <label for="image" class="form-label">Image URL</label>
+              <input type="text" class="form-control" name="campground[image]" id="image" value="<%= campgrounds.image %>" required>
+          </div>
+          <div class="mb-3">
+              <label for="description" class="form-label">Description</label>
+              <textarea class="form-control" id="description" name="campground[description]" rows="3" required><%= campgrounds.description %></textarea>
+          </div>
+          <div class="mb-3">
+              <button class="btn btn-info">Update Campground</button>
+          </div>
+          
+               </form>
+          
+          <div>
+              <a href="/campgrounds/<%= campgrounds._id %>">Back</a>
+          </div>
+      
+      </div>
+  </div>
+  

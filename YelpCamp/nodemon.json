@@ -1,0 +1,5 @@
+{
+    "watch": ["*.js", "routes", "models", "controllers","views"],
+    "ext": "js,json,ejs"
+  }
+  
